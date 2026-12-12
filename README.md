@@ -21,7 +21,8 @@ when it happens.
 ## How it runs
 
 `main.py` uses only the Python standard library. It validates that the
-entry is a single line of 1 to 200 characters, then writes it to
+entry is a single printable line of 1 to 200 characters with no leading
+or trailing whitespace, then writes it to
 `entry.txt` in the output directory (`MAKEFUN_OUTPUT_DIR` when set,
 otherwise `/output`), with mode `0644` so the grader can read it.
 

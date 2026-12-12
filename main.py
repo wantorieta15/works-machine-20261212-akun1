@@ -51,6 +51,13 @@ def validate(text):
         )
     if not text.strip():
         raise ValueError("entry text must not be only whitespace")
+    if text != text.strip():
+        raise ValueError("entry text must not start or end with whitespace")
+    # No tabs or other control characters: the judge should read one
+    # clean, printable sentence, exactly as it appears in this file.
+    for char in text:
+        if ord(char) < 0x20 or ord(char) == 0x7F:
+            raise ValueError("entry text must not contain control characters")
     # Encoding must succeed as UTF-8, which is what the gate reads.
     text.encode("utf-8")
     return text
